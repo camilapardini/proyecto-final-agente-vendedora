@@ -1,0 +1,82 @@
+{
+  "name": "Avisos de error - agente vendedora",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        64,
+        208
+      ],
+      "id": "0cb50822-5c3d-4c1b-bee4-75abfcc57ae9",
+      "name": "Error Trigger"
+    },
+    {
+      "parameters": {
+        "chatId": "=5747921842",
+        "text": "=🚨 Falló el workflow {{ $json.workflow.name }}\nNodo: {{ $json.execution.lastNodeExecuted }}\nError: {{ $json.execution.error.message }}\nEjecución: {{ $json.execution.url }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        304,
+        208
+      ],
+      "id": "0ef0b862-e51d-4998-aa37-335a1cef5c1a",
+      "name": "Avisar error",
+      "webhookId": "9e8b61fb-cef8-47d6-ba01-824fd5c10321",
+      "credentials": {
+        "telegramApi": {
+          "id": "vtn86YUnBFJ79lU3",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Workflow de errores\nSe asigna en Settings → Error workflow del agente. Avisa por Telegram cualquier falla no contemplada (por ejemplo, credencial de Google vencida al registrar la consulta).",
+        "height": 180,
+        "width": 460,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "674680ae-60e7-4aea-9378-3965c0484265",
+      "name": "Nota"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Avisar error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "c23c2586-52e9-49ee-816a-f7e339c884f0",
+  "meta": {
+    "instanceId": "4b50baa8ba528280c5f34804363871512804e7511a2cb3cf1373d22e73cbfdd2"
+  },
+  "nodeGroups": [],
+  "id": "cgsicEZshQ93BdzD",
+  "tags": []
+}
